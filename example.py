@@ -30,7 +30,7 @@ run = client.actor(ACTOR_ID).call(run_input={
     "maxItemsPerSearch": 60,
     "includeSponsored": True,
 })
-items = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+items = list(client.dataset(run.default_dataset_id).iterate_items())
 print(f"{len(items)} products for {len(keywords)} keyword(s)")
 
 fields = ["keyword", "position", "organicPosition", "isSponsored", "asin", "title",

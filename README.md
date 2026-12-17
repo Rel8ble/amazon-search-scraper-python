@@ -13,7 +13,7 @@ This repo is a tutorial and a runnable example for the [Amazon Search Scraper](h
 ## Quick start (Python)
 
 ```bash
-pip install apify-client
+pip install "apify-client>=3"
 ```
 
 ```python
@@ -31,7 +31,7 @@ run = client.actor("rel8ble/amazon-search-scraper").call(run_input={
     "includeSponsored": False,       # organic results only
 })
 
-for p in client.dataset(run["defaultDatasetId"]).iterate_items():
+for p in client.dataset(run.default_dataset_id).iterate_items():
     print(p["organicPosition"], p["asin"], p["price"], p["rating"], p["ratingsCount"], p["title"][:60])
 ```
 
